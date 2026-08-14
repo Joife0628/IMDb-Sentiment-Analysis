@@ -87,3 +87,64 @@ IMDb-Sentiment-Analysis/
 - Model training
 - Performance evaluation
 - Streamlit web application
+
+## Model
+
+The project uses an LSTM-based neural network implemented in PyTorch.
+
+Main components:
+
+- Text cleaning and tokenization
+- Vocabulary size: 20,000
+- Maximum sequence length: 200
+- Embedding dimension: 128
+- LSTM hidden dimension: 128
+- Binary sentiment classification
+- Padding-aware sequence processing using `pack_padded_sequence`
+
+---
+
+## Training
+
+The model was trained on 25,000 labeled IMDb movie reviews.
+
+Training configuration:
+
+- Optimizer: Adam
+- Learning rate: 0.0005
+- Batch size: 32
+- Epochs: 5
+- Loss function: BCEWithLogitsLoss
+
+The final training loss decreased to approximately 0.3740.
+
+---
+
+## Evaluation Results
+
+The trained model was evaluated on 25,000 IMDb test reviews.
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 82.42% |
+| Precision | 80.97% |
+| Recall | 84.78% |
+| F1 Score | 82.83% |
+
+The results show that the LSTM model can successfully classify positive and negative movie reviews with reasonable performance.
+
+---
+
+## Web Application
+
+A Streamlit web application is included for interactive sentiment prediction.
+
+Users can enter a movie review, and the application returns:
+
+- Predicted sentiment: Positive or Negative
+- Prediction confidence
+
+Run the application with:
+
+```bash
+streamlit run src/app.py
